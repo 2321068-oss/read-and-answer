@@ -163,7 +163,7 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold text-slate-800 leading-tight">읽고, 답해요</h1>
-          <p class="text-[11px] sm:text-xs text-slate-500">초등 1학년 짧은 이야기 · 의문사 질문 활동지</p>
+          <p class="text-[11px] sm:text-xs text-slate-500">초등 3-4학년 짧은 이야기 · 의문사 질문 활동지</p>
         </div>
       </div>
 
@@ -413,7 +413,7 @@
           "수업이 끝나고 서윤이는 친구와 이야기를 나누다가 우산꽂이에 우산을 둔 채 교실을 나섰어요.",
           "집에 도착해서야 손이 허전하다는 것을 깨달은 서윤이는 우산을 잃어버릴까 봐 마음이 덜컥 내려앉았어요.",
           "서윤이는 엄마에게 말씀드리고 얼른 학교로 다시 달려갔어요.",
-          "다행히 1학년 2반 교실 앞 우산꽂이에 노란 무지개 우산이 그대로 꽂혀 있었어요.",
+          "다행히 3학년 2반 교실 앞 우산꽂이에 노란 무지개 우산이 그대로 꽂혀 있었어요.",
           "서윤이는 우산을 소중히 품에 안으며 다음부터는 챙겨 온 물건을 꼭 확인해야겠다고 다짐했어요."
         ],
         questions: [
@@ -422,7 +422,7 @@
           { whType: "왜", category: "추론·감정", question: "서윤이는 왜 우산을 교실에 두고 나왔나요?", modelAnswer: "비가 그쳤고 친구와 이야기를 나누다가 깜빡했기 때문이에요.", hintKeyword: "친구와 이야기", evidenceSentenceIndex: 3, options: ["우산이 부러져서", "친구와 이야기하다 깜빡해서", "선생님이 빌려달라고 해서"] },
           { whType: "어떤 기분", category: "추론·감정", question: "우산이 없는 걸 알았을 때 서윤이는 어떤 기분이 들었나요?", modelAnswer: "우산을 잃어버릴까 봐 마음이 덜컥 내려앉고 걱정되었어요.", hintKeyword: "마음이 덜컥", evidenceSentenceIndex: 4, options: ["기쁘고 신났어요", "마음이 덜컥 걱정되었어요", "졸리고 심심했어요"] },
           { whType: "어떻게", category: "추론·감정", question: "우산을 두고 온 것을 안 서윤이는 어떻게 했나요?", modelAnswer: "엄마에게 말씀드리고 얼른 학교로 다시 달려갔어요.", hintKeyword: "엄마에게 말씀드리고", evidenceSentenceIndex: 5, options: ["새 우산을 사러 갔어요", "엄마께 말씀드리고 학교로 갔어요", "친구에게 빌려달라고 했어요"] },
-          { whType: "어디", category: "사실", question: "노란 무지개 우산은 어디에 있었나요?", modelAnswer: "1학년 2반 교실 앞 우산꽂이에 있었어요.", hintKeyword: "교실 앞 우산꽂이", evidenceSentenceIndex: 6, options: ["학교 운동장 벤치", "문방구 앞", "1학년 2반 교실 앞 우산꽂이"] },
+          { whType: "어디", category: "사실", question: "노란 무지개 우산은 어디에 있었나요?", modelAnswer: "3학년 2반 교실 앞 우산꽂이에 있었어요.", hintKeyword: "교실 앞 우산꽂이", evidenceSentenceIndex: 6, options: ["학교 운동장 벤치", "문방구 앞", "3학년 2반 교실 앞 우산꽂이"] },
           { whType: "누가", category: "사실", question: "서윤이는 우산을 찾으러 가기 전 누구에게 말씀드렸나요?", modelAnswer: "엄마에게 말씀드렸어요.", hintKeyword: "엄마", evidenceSentenceIndex: 5, options: ["선생님", "엄마", "경찰 아저씨"] }
         ]
       },
@@ -629,15 +629,15 @@
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
       const selectedWh = options.whTypes.join(', ');
-      const systemPrompt = `당신은 대한민국 언어치료사이자 초등학교 1학년 국어 학습지 전문가입니다.
+      const systemPrompt = `당신은 대한민국 언어치료사이자 초등학교 3-4학년 국어 학습지 전문가입니다.
 '짧은 이야기 듣고, 의문사 질문에 대답하기' 활동지 데이터를 생성합니다.
 반드시 다음 규칙을 지키세요:
-1. 모든 문장은 초등학교 1학년 수준의 따뜻하고 자연스러운 구어체(~했어요, ~였어요, ~았어요)로 작성하세요.
+1. 모든 문장은 초등학교 3-4학년 수준의 따뜻하고 자연스러운 구어체(~했어요, ~였어요, ~았어요)로 작성하세요.
 2. 기승전결 구조(도입 → 전개 → 작은 사건/갈등 → 감정 표현 → 해결 및 마무리)를 명확히 갖추세요.
 3. 모든 질문의 모범답안은 반드시 본문(sentences) 안에 명확한 근거가 있어야 하며, evidenceSentenceIndex(0부터 시작하는 문장 배열 인덱스)가 정확히 일치해야 합니다.
 4. 질문은 짧은 해요체(~나요?, ~했나요?, ~인가요?)로 작성하고, options는 정답 1개와 그럴듯한 오답 2개(총 3개)로 구성하세요.`;
 
-      const userPrompt = `다음 조건으로 초등학교 1학년 창작 이야기 세트 ${options.storyCount}개를 JSON 배열로 만들어주세요.
+      const userPrompt = `다음 조건으로 초등학교 3-4학년 창작 이야기 세트 ${options.storyCount}개를 JSON 배열로 만들어주세요.
 - 주제/상황: ${options.theme}
 - 주인공 이름: ${options.character || '초1 친근한 이름 자동 선택(서윤, 민준, 하율, 도윤, 지우, 시우, 수아, 건우 등)'}
 - 시점: ${options.pov}
@@ -1137,7 +1137,7 @@
             </div>
             <div class="pt-4 mt-6 border-t border-stone-100 flex items-center justify-between text-[11px] text-slate-400">
               <span>${state.headerTitle}</span>
-              <span>초등 1학년 듣기 · 의문사 활동지</span>
+              <span>초등 3-4학년 듣기 · 의문사 활동지</span>
             </div>
           </section>
         `;
@@ -1399,7 +1399,7 @@
       const themeSelect = document.getElementById('select-theme').value;
       const customTheme = document.getElementById('input-custom-theme').value.trim();
       const options = {
-        theme: themeSelect === '직접 입력' ? (customTheme || '초등학교 1학년 일상') : themeSelect,
+        theme: themeSelect === '직접 입력' ? (customTheme || '초등학교 3-4학년 일상') : themeSelect,
         character: document.getElementById('input-character').value.trim(),
         pov: document.getElementById('select-pov').value,
         difficulty: document.getElementById('select-difficulty').value,
